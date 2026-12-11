@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# disk cleaner program
+
+clear
+echo "Linux Disk Cleaner"
+echo "-------------------"
+
+echo "Home folder la 100MB ku mela irukura files theduren..."
+echo ""
+
+find $HOME -type f -size +100M 2>/dev/null > /tmp/bigfiles.txt
+
+if [ ! -s /tmp/bigfiles.txt ]; then
+    echo "100MB ku mela oru file um illa da"
+    exit
+fi
+
+echo "Indha files dhaan perusa iruku:"
+echo ""
+
+while read file
+do
+    ls -lh "$file"
+done < /tmp/bigfiles.txt
+
+echo ""
+read -p "Indha files ellam delete pannava? (yes/no): " ans
+
+if [ "$ans" = "yes" ]; then
+    while read file
+    do
+        rm -i "$file"
+    done < /tmp/bigfiles.txt
+    echo "Done da, clean panniyachu"
+else
+    echo "Seri da, delete pannala"
+fi

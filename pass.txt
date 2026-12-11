@@ -1,0 +1,75 @@
+#!/bin/bash
+
+# Strong Password Generator
+
+clear
+
+echo "=================================="
+echo "       PASSWORD GENERATOR"
+echo "=================================="
+
+# Get password length
+read -p "Enter password length: " length
+
+# Validate input
+if ! [[ "$length" =~ ^[0-9]+$ ]]; then
+    echo "Error: Please enter a valid number!"
+    exit 1
+fi
+
+if [ "$length" -lt 8 ]; then
+    echo "Error: Password length must be at least 8!"
+    exit 1
+fi
+
+echo ""
+echo "=================================="
+echo "       PASSWORD GENERATED"
+echo "=================================="
+
+# Generate 10 passwords
+for i in {1..10}
+do
+    password=$(LC_ALL=C tr -dc 'A-Za-z0-9!@#$%^&*()_+-=[]{}?' < /dev/urandom | head -c "$length")
+    echo "Password $i: $password"
+done
+
+echo "Password Length: $length"
+echo "=================================="#!/bin/bash
+
+# Strong Password Generator
+
+clear
+
+echo "=================================="
+echo "       PASSWORD GENERATOR"
+echo "=================================="
+
+# Get password length
+read -p "Enter password length: " length
+
+# Validate input
+if ! [[ "$length" =~ ^[0-9]+$ ]]; then
+    echo "Error: Please enter a valid number!"
+    exit 1
+fi
+
+if [ "$length" -lt 8 ]; then
+    echo "Error: Password length must be at least 8!"
+    exit 1
+fi
+
+echo ""
+echo "=================================="
+echo "       PASSWORD GENERATED"
+echo "=================================="
+
+# Generate 10 passwords
+for i in {1..10}
+do
+    password=$(LC_ALL=C tr -dc 'A-Za-z0-9!@#$%^&*()_+-=[]{}?' < /dev/urandom | head -c "$length")
+    echo "Password $i: $password"
+done
+
+echo "Password Length: $length"
+echo "=================================="
