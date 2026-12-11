@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# file encryptor
+
+while true
+do
+    clear
+    echo "File Encryptor"
+    echo "--------------"
+    echo "1. Encrypt File"
+    echo "2. Decrypt File"
+    echo "3. Exit"
+    echo ""
+
+    read -p "Enter your choice: " choice
+
+    if [ "$choice" = "1" ]; then
+        read -p "Enter file name to encrypt: " file
+
+        if [ ! -f "$file" ]; then
+            echo "File not found"
+        else
+            openssl enc -aes-256-cbc -salt -pbkdf2 -in "$file" -out "$file.enc"
+            echo "File encrypted successfully: $file.enc"
+        fi
+        read -p "Press Enter to continue..."
+
+    elif [ "$choice" = "2" ]; then
+        read -p "Enter file name to decrypt: " file
+        read -p "Enter output file name: " output
+
+        if [ ! -f "$file" ]; then
+            echo "File not found"
+        else
+            openssl enc -d -aes-256-cbc -pbkdf2 -in "$file" -out "$output"
+            echo "File decrypted successfully: $output"
+        fi
+        read -p "Press Enter to continue..."
+
+    elif [ "$choice" = "3" ]; then
+        echo "Exiting..."
+        exit
+
+    else
+        echo "Invalid choice, enter 1, 2, or 3"
+        sleep 2
+    fi
+done

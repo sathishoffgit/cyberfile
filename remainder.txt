@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# simple reminder
+
+clear
+echo "Simple Reminder"
+echo "---------------"
+
+echo ""
+read -p "What should I remind you? " message
+
+echo ""
+read -p "After how many seconds? " seconds
+
+if [ -z "$message" ]; then
+    echo "Error: Reminder message cannot be empty!"
+    exit
+fi
+
+if ! echo "$seconds" | grep -E '^[0-9]+$' > /dev/null; then
+    echo "Error: Please enter a valid number!"
+    exit
+fi
+
+echo ""
+echo "Reminder set successfully!"
+echo "Waiting for $seconds seconds..."
+
+sleep "$seconds"
+
+echo ""
+echo "Reminder Alert"
+echo "--------------"
+echo "$message"

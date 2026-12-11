@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# simple file downloader
+
+clear
+echo "Simple File Downloader"
+echo "----------------------"
+
+echo ""
+read -p "Enter file URL: " url
+
+if [ -z "$url" ]; then
+    echo "Error: URL cannot be empty!"
+    exit
+fi
+
+echo ""
+read -p "Enter file name to save: " filename
+
+if [ -z "$filename" ]; then
+    echo "Error: File name cannot be empty!"
+    exit
+fi
+
+echo ""
+echo "Downloading file..."
+echo "Please wait..."
+
+if curl -L --max-time 60 -o "$filename" "$url"; then
+    echo "File downloaded successfully!"
+else
+    echo "Download failed!"
+fi
+
+echo ""
+echo "Download operation completed!"

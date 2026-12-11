@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# wifi network viewer
+
+clear
+echo "WiFi Network Viewer"
+echo "-------------------"
+
+echo ""
+echo "Saved WiFi Networks:"
+nmcli connection show
+
+echo ""
+echo "WiFi Connection Details:"
+nmcli device wifi list
+nmcli device status
+
+echo ""
+echo "Program Completed"
